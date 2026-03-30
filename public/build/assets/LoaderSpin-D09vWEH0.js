@@ -1,0 +1,1 @@
+import{_ as n}from"./app-BU3gU0tY.js";import{g as t,G as s,v as o}from"./vendor-MMyOQ5TA.js";const r={name:"LoaderSpin"},a={class:"d-flex flex-column justify-content-center align-items-center"};function c(i,e,l,p,d,f){return s(),t("div",a,e[0]||(e[0]=[o("div",{class:"spinner"},null,-1)]))}const u=n(r,[["render",c]]);export{u as default};
