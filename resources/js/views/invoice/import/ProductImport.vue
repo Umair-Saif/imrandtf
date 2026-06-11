@@ -116,16 +116,16 @@ const sampleFileType = ref([]);
 const sampleDownload = () => {
     let commas = "";
     let keys = [
-        // 'name',
-        "description",
-        "pallet_id",
-        "reference_item",
-        "quantity_kg",
-        "batch_number",
-        "expiration_date",
-        "owner_of_goods",
-        "warehouse",
-        "num_colli",
+        "ID Pallet",
+        "Reference / Item",
+        "Product Description",
+        "Quantity (Kg)",
+        "Batch ID",
+        "Owner Goods",
+        "Expiration Date",
+        "DDT of Entry",
+        "DDT Date",
+        "Warehouse / Depot",
 
     ];
 
@@ -136,9 +136,9 @@ const sampleDownload = () => {
 
      downloadCSV(
         `${keys.join(",")}\n` +
-        `Sample 1,Sample description 1,202300001,REF-001,100,BATCH-001,31/12/2029,Company A,Warehouse 1,10\n` +
-        `Sample 2,Sample description 2,202300002,REF-002,200,BATCH-002,15/01/2030,Company B,Warehouse 2,20\n` +
-        `Sample 2,Sample description 3,202300003,REF-003,300,BATCH-003,10/02/2030,Company C,Warehouse 3,30\n`
+        `PALLET-001,REF-001,Sample product description 1,100,BATCH-001,Company A,31/12/2029,DDT-ENTRY-001,15/03/2026,Warehouse 1\n` +
+        `PALLET-002,REF-002,Sample product description 2,200,BATCH-002,Company B,15/01/2030,DDT-ENTRY-002,16/03/2026,Warehouse 2\n` +
+        `PALLET-003,REF-003,Sample product description 3,300,BATCH-003,Company C,10/02/2030,DDT-ENTRY-003,17/03/2026,Warehouse 3\n`
     );
 }
 

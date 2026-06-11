@@ -1,1 +1,0 @@
-import{_ as e}from"./app-BU3gU0tY.js";import{g as r,G as o}from"./vendor-MMyOQ5TA.js";const t={name:"ButtonLoader"},s={class:"spinner-border spinner-border-sm",role:"status","aria-hidden":"true"};function n(a,c,p,d,_,i){return o(),r("span",s)}const f=e(t,[["render",n]]);export{f as default};

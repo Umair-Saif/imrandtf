@@ -59,19 +59,15 @@ public function batches(Request $request)
     $search = $request->input('search');
 
     $query = DB::table('products')
-        ->select(
-            DB::raw("batch_number as id"),
-            DB::raw("CONCAT('#', batch_number) as label")
-        )
-        ->whereNotNull('batch_number')
-        ->where('batch_number', '!=', '')
-        ->groupBy('batch_number');
+        ->selectRaw('DISTINCT COALESCE(batch_id, batch_number) as id, CONCAT("#", COALESCE(batch_id, batch_number)) as label')
+        ->whereRaw('COALESCE(batch_id, batch_number) IS NOT NULL')
+        ->whereRaw('COALESCE(batch_id, batch_number) != ""');
 
     if (!empty($search)) {
-        $query->where('batch_number', 'like', "%{$search}%");
+        $query->whereRaw('COALESCE(batch_id, batch_number) like ?', ["%{$search}%"]);
     }
 
-    $result = $query->orderBy('batch_number', 'desc')->get();
+    $result = $query->orderByDesc('id')->get();
 
     return response()->json([
         'data' => $result 

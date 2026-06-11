@@ -2,14 +2,14 @@
 
 
 namespace App\Models\Invoice\UnloadOperation;
+
 use App\Models\Core\BaseModel;
 use App\Models\Invoice\Product\Product;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class UnloadOperation extends Model
+class UnloadOperation extends BaseModel
 {
     use HasFactory;
 

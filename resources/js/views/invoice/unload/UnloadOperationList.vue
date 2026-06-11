@@ -25,7 +25,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { UNLOAD_OPERATIONS, SELECTED_PALLETS,SELECTED_BATCHES } from '@services/endpoints/invoice';
+import { UNLOAD_OPERATIONS, SELECTED_PALLETS, SELECTED_BATCHES } from '@services/endpoints/invoice';
 import UnloadOperationModal from '@/invoice/unload/UnloadOperationModal.vue';
 import { useOpenModal } from '@/core/global/composable/modal/useOpenModal';
 import { useDeleteModal } from '@/core/global/composable/modal/useDeleteModal';
@@ -54,8 +54,8 @@ const options = ref({
     { title: t('Owner of Goods'), type: 'text', key: 'owner_of_goods' },
     { title: t('Customer Recipient of Goods'), type: 'text', key: 'customer_recipient_of_goods' },
     //  { title: t('Pallet ID'), type: 'text', key: 'pallet_id' },
-     {
-  title: t('ID PALLET'),
+  {
+  title: t('PALLET ID'),
   type: 'text',
   key: 'pallet_id',
   modifier: pallet_id => pallet_id ? `Pallet #${pallet_id}` : '-'
@@ -80,7 +80,7 @@ filters: [
   {
     type: 'advance-search-select',
     key: 'pallet_id',
-    label: t('ID PALLET'),
+    label: t('PALLET ID'),
     listKeyField: 'id',      
     listValueField: 'label', 
     rowPerLoad: 10,
@@ -88,18 +88,17 @@ filters: [
     permission: true,
     transformValue: (val) => encodeURIComponent(val),
   },
-
-  //  {
-  //   type: 'advance-search-select',
-  //   key: 'batch_id',
-  //   label: t('Batch ID'),
-  //   listKeyField: 'id',      
-  //   listValueField: 'label', 
-  //   rowPerLoad: 10,
-  //   fetchUrl: SELECTED_BATCHES,
-  //   permission: true,
-  //   transformValue: (val) => encodeURIComponent(val),
-  // },
+  {
+    type: 'advance-search-select',
+    key: 'batch_id',
+    label: t('LOTTO ID'),
+    listKeyField: 'id',
+    listValueField: 'label',
+    rowPerLoad: 10,
+    fetchUrl: SELECTED_BATCHES,
+    permission: true,
+    transformValue: (val) => encodeURIComponent(val),
+  },
 ],
 
   

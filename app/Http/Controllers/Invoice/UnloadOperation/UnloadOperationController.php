@@ -18,21 +18,9 @@ class UnloadOperationController extends Controller
 
     public function index()
     {
-        $query = UnloadOperation::with('unloader');
-
-        $query->when(request('search'), function ($q, $search) {
-            $q->where(function ($sub) use ($search) {
-                $sub->where('id', 'like', "%{$search}%")
-                    ->orWhere('pallet_id', 'like', "%{$search}%")
-                    ->orWhere('batch_id', 'like', "%{$search}%")
-                    ->orWhere('owner_of_goods', 'like', "%{$search}%")
-                    ->orWhere('customer_recipient_of_goods', 'like', "%{$search}%")
-                    ->orWhereHas('unloader', function ($uq) use ($search) {
-                        $uq->where('first_name', 'like', "%{$search}%")
-                            ->orWhere('last_name', 'like', "%{$search}%");
-                    });
-            });
-        });
+        $query = UnloadOperation::query()
+            ->with('unloader')
+            ->filter($this->filter);
 
         return $query
             ->orderBy('id', request('orderBy', 'desc'))

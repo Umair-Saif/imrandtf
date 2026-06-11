@@ -1,0 +1,1 @@
+import{c as e}from"./app-DL2PZ-ff.js";const u=()=>({isFunction:n=>e.isFunction(n),getAppUrl:n=>e.getAppUrl(n),isUndefined:n=>e.isUndefined(n),getQueryStringValue:n=>e.getQueryStringValue(n)});export{u};

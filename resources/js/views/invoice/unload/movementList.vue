@@ -55,7 +55,7 @@ const options = ref({
         { title: t('Owner of Goods'), type: 'text', key: 'owner_of_goods' },
     { title: t('Customer Recipient of Goods'), type: 'text', key: 'customer_recipient_of_goods' },
         {
-            title: t('ID PALLET'),
+            title: t('PALLET ID'),
             type: 'text',
             key: 'pallet_id',
             modifier: pallet_id => pallet_id ? `Pallet #${pallet_id}` : '-'
@@ -80,7 +80,7 @@ const options = ref({
         {
             type: 'advance-search-select',
             key: 'pallet_id',
-            label: t('ID PALLET'),
+            label: t('PALLET ID'),
             listKeyField: 'id',
             listValueField: 'label',
             rowPerLoad: 10,
@@ -88,17 +88,17 @@ const options = ref({
             permission: true,
             transformValue: (val) => encodeURIComponent(val),
         },
-        // {
-        //     type: 'advance-search-select',
-        //     key: 'batch_id',
-        //     label: t('Batch ID'),
-        //     listKeyField: 'id',
-        //     listValueField: 'label',
-        //     rowPerLoad: 10,
-        //     fetchUrl: SELECTED_BATCHES,
-        //     permission: true,
-        //     transformValue: (val) => encodeURIComponent(val),
-        // },
+        {
+            type: 'advance-search-select',
+            key: 'batch_id',
+            label: t('LOTTO ID'),
+            listKeyField: 'id',
+            listValueField: 'label',
+            rowPerLoad: 10,
+            fetchUrl: SELECTED_BATCHES,
+            permission: true,
+            transformValue: (val) => encodeURIComponent(val),
+        },
     ],
 
 
